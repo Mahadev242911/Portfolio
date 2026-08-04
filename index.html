@@ -415,6 +415,7 @@
             font-size: 1.1rem;
             color: var(--text-primary);
             white-space: nowrap;
+            color: #00a1f1;
         }
 
         .nav-menu {
@@ -649,6 +650,13 @@
             justify-content: center;
             font-size: 2.8rem;
             color: var(--accent-cyan);
+            overflow: hidden;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .spotlight-name {
@@ -1746,7 +1754,6 @@
     <header class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#hero" class="nav-logo">
-                <span class="logo-mark">GR</span>
                 <span class="logo-name">K.Guna Rajeswari</span>
             </a>
             <nav class="nav-menu" id="nav-menu">
@@ -1825,7 +1832,7 @@
                         <div class="card-glow-header"></div>
                         <div class="spotlight-avatar">
                             <div class="avatar-ring-outer"></div>
-                            <div class="avatar-box"><i class="fa-solid fa-user-shield"></i></div>
+                            <div class="avatar-box"><img src="profile.png" alt="Profile Picture"></div>
                         </div>
                         <h2 class="spotlight-name">K. Guna Rajeswari</h2>
                         <p class="spotlight-title">Cybersecurity &amp; Full-Stack Specialist</p>
@@ -2633,7 +2640,13 @@
                                     </option>
                                     <option value="Interview Schedule">Schedule an Interview</option>
                                     <option value="Project Collaboration">Project / Tech Inquiry</option>
+                                    <option value="Other">Other</option>
                                 </select>
+                            </div>
+                            <div class="form-group" id="other-subject-group" style="display: none; margin-top: 1rem;">
+                                <label for="other-subject">Please specify</label>
+                                <input type="text" id="other-subject" name="Other Inquiry Details"
+                                    placeholder="What is this regarding?">
                             </div>
                             <div class="form-group">
                                 <label for="contact-message">Message Details</label>

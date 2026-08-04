@@ -559,6 +559,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const submitBtn = form.querySelector('button[type="submit"]');
         const formFeedback = document.getElementById('form-feedback');
 
+        const subjectSelect = document.getElementById('contact-subject');
+        const otherSubjectGroup = document.getElementById('other-subject-group');
+        const otherSubjectInput = document.getElementById('other-subject');
+
+        if (subjectSelect && otherSubjectGroup && otherSubjectInput) {
+            subjectSelect.addEventListener('change', (e) => {
+                if (e.target.value === 'Other') {
+                    otherSubjectGroup.style.display = 'block';
+                    otherSubjectInput.required = true;
+                } else {
+                    otherSubjectGroup.style.display = 'none';
+                    otherSubjectInput.required = false;
+                    otherSubjectInput.value = '';
+                }
+            });
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -592,6 +609,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         formFeedback.textContent = "✅ Success! Your message has been sent.";
                     }
                     form.reset();
+                    if (otherSubjectGroup) {
+                        otherSubjectGroup.style.display = 'none';
+                        if (otherSubjectInput) otherSubjectInput.required = false;
+                    }
                 } else {
                     if (formFeedback) {
                         formFeedback.style.color = '#f43f5e';
