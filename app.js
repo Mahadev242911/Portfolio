@@ -10,14 +10,14 @@ document.addEventListener('DOMContentLoaded', () => {
     //    5. Paste it below replacing YOUR_ACCESS_KEY
     // ==========================================
     const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY';
-    const OWNER_EMAIL   = 'gunarajeswari2411@gmail.com';
-    const formReady     = WEB3FORMS_KEY !== 'YOUR_ACCESS_KEY';
+    const OWNER_EMAIL = 'gunarajeswari2411@gmail.com';
+    const formReady = WEB3FORMS_KEY !== 'YOUR_ACCESS_KEY';
 
     async function sendViaWeb3Forms(payload) {
         const res = await fetch('https://api.web3forms.com/submit', {
-            method:  'POST',
+            method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body:    JSON.stringify({ access_key: WEB3FORMS_KEY, ...payload })
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, ...payload })
         });
         return res.json();
     }
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pCanvas = document.getElementById('particle-canvas');
     if (pCanvas) {
         const pCtx = pCanvas.getContext('2d');
-        let pWidth  = (pCanvas.width  = window.innerWidth);
+        let pWidth = (pCanvas.width = window.innerWidth);
         let pHeight = (pCanvas.height = window.innerHeight);
         let particles = [];
         const particleCount = Math.min(Math.floor(pWidth / 20), 60);
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
         window.addEventListener('resize', () => {
-            pWidth  = pCanvas.width  = window.innerWidth;
+            pWidth = pCanvas.width = window.innerWidth;
             pHeight = pCanvas.height = window.innerHeight;
         });
         function animateParticles() {
@@ -84,8 +84,8 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let i = 0; i < particles.length; i++) {
                 let p = particles[i];
                 p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > pWidth)  p.vx *= -1;
-                if (p.y < 0 || p.y > pHeight)  p.vy *= -1;
+                if (p.x < 0 || p.x > pWidth) p.vx *= -1;
+                if (p.y < 0 || p.y > pHeight) p.vy *= -1;
                 pCtx.fillStyle = nodeColor + (isDark ? '0.6)' : '0.4)');
                 pCtx.beginPath(); pCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); pCtx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Navigation
     // ==========================================
     const mobileToggle = document.getElementById('mobile-toggle');
-    const navMenu      = document.getElementById('nav-menu');
+    const navMenu = document.getElementById('nav-menu');
     if (mobileToggle && navMenu) {
         mobileToggle.addEventListener('click', () => {
             navMenu.classList.toggle('active');
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // FIX 2: Project Category Filter System
     // ==========================================
-    const filterChips  = document.querySelectorAll('.filter-chip');
+    const filterChips = document.querySelectorAll('.filter-chip');
     const projectCards = document.querySelectorAll('.project-card');
 
     filterChips.forEach(chip => {
@@ -141,9 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const catAttr = card.getAttribute('data-category') || '';
                 const cats = catAttr.split(' ');
                 const show = filterVal === 'all' || cats.includes(filterVal);
-                card.style.display      = show ? 'flex' : 'none';
+                card.style.display = show ? 'flex' : 'none';
                 card.style.flexDirection = show ? 'column' : '';
-                card.style.opacity      = show ? '1' : '0';
+                card.style.opacity = show ? '1' : '0';
             });
         });
     });
@@ -210,14 +210,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    const projectModal      = document.getElementById('project-modal');
+    const projectModal = document.getElementById('project-modal');
     const modalProjectTitle = document.getElementById('modal-project-title');
     const modalProjectContent = document.getElementById('modal-project-content');
 
     document.querySelectorAll('.view-project-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const index = parseInt(btn.getAttribute('data-project'));
-            const proj  = projectsData[index];
+            const proj = projectsData[index];
             if (!proj || !projectModal) return;
 
             modalProjectTitle.textContent = proj.title;
@@ -409,28 +409,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const aiCanvas = document.getElementById('ai-sim-canvas');
     if (aiCanvas) {
-        const aiCtx        = aiCanvas.getContext('2d');
+        const aiCtx = aiCanvas.getContext('2d');
         const trashCountEl = document.getElementById('trash-count');
-        const botStatusEl  = document.getElementById('bot-status');
-        const spawnBtn     = document.getElementById('spawn-debris-btn');
-        const resetBtn     = document.getElementById('reset-sim-btn');
+        const botStatusEl = document.getElementById('bot-status');
+        const spawnBtn = document.getElementById('spawn-debris-btn');
+        const resetBtn = document.getElementById('reset-sim-btn');
 
-        let cleanBot     = { x: 50, y: 50, speed: 2.2, angle: 0 };
+        let cleanBot = { x: 50, y: 50, speed: 2.2, angle: 0 };
         let debrisTargets = [];
-        let scoreTrash   = 0;
+        let scoreTrash = 0;
 
         function resizeAiCanvas() {
             if (!aiCanvas.parentNode) return;
-            const parent     = aiCanvas.parentNode;
-            aiCanvas.width   = parent.clientWidth  || 700;
-            aiCanvas.height  = parent.clientHeight || 280;
+            const parent = aiCanvas.parentNode;
+            aiCanvas.width = parent.clientWidth || 700;
+            aiCanvas.height = parent.clientHeight || 280;
         }
         resizeAiCanvas();
         window.addEventListener('resize', resizeAiCanvas);
 
         function addDebrisAt(x, y) {
             debrisTargets.push({
-                x: x || Math.random() * (aiCanvas.width  - 80) + 40,
+                x: x || Math.random() * (aiCanvas.width - 80) + 40,
                 y: y || Math.random() * (aiCanvas.height - 80) + 40,
                 r: Math.random() * 4 + 5,
                 type: Math.random() > 0.5 ? 'PET_Bottle' : 'Plastic_Waste',
@@ -444,10 +444,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // ✅ FIX: Click on canvas to spawn debris at exact click position
         aiCanvas.addEventListener('click', (e) => {
             const rect = aiCanvas.getBoundingClientRect();
-            const scaleX = aiCanvas.width  / rect.width;
+            const scaleX = aiCanvas.width / rect.width;
             const scaleY = aiCanvas.height / rect.height;
-            const x = (e.clientX - rect.left)  * scaleX;
-            const y = (e.clientY - rect.top)   * scaleY;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
             addDebrisAt(x, y);
         });
         aiCanvas.style.cursor = 'crosshair';
@@ -458,12 +458,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset button
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
-                scoreTrash    = 0;
+                scoreTrash = 0;
                 debrisTargets = [];
-                cleanBot      = { x: 50, y: 50, speed: 2.2, angle: 0 };
+                cleanBot = { x: 50, y: 50, speed: 2.2, angle: 0 };
                 for (let i = 0; i < 5; i++) addDebrisAt();
                 if (trashCountEl) trashCountEl.textContent = '0';
-                if (botStatusEl)  botStatusEl.textContent  = 'ACQUIRING';
+                if (botStatusEl) botStatusEl.textContent = 'ACQUIRING';
             });
         }
 
@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let closestIndex = 0, minDist = Infinity;
                 debrisTargets.forEach((t, i) => {
                     const dx = t.x - cleanBot.x, dy = t.y - cleanBot.y;
-                    const d  = Math.sqrt(dx * dx + dy * dy);
+                    const d = Math.sqrt(dx * dx + dy * dy);
                     if (d < minDist) { minDist = d; closestIndex = i; }
                 });
 
@@ -495,20 +495,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function drawAiSim() {
-            const w = aiCanvas.width  || 700;
+            const w = aiCanvas.width || 700;
             const h = aiCanvas.height || 280;
             aiCtx.clearRect(0, 0, w, h);
 
             // Grid lines
             aiCtx.strokeStyle = 'rgba(6,182,212,0.10)';
-            aiCtx.lineWidth   = 1;
+            aiCtx.lineWidth = 1;
             for (let x = 0; x < w; x += 30) { aiCtx.beginPath(); aiCtx.moveTo(x, 0); aiCtx.lineTo(x, h); aiCtx.stroke(); }
             for (let y = 0; y < h; y += 30) { aiCtx.beginPath(); aiCtx.moveTo(0, y); aiCtx.lineTo(w, y); aiCtx.stroke(); }
 
             // Hint text if no debris
             if (debrisTargets.length === 0) {
                 aiCtx.fillStyle = 'rgba(6,182,212,0.35)';
-                aiCtx.font      = '14px JetBrains Mono, monospace';
+                aiCtx.font = '14px JetBrains Mono, monospace';
                 aiCtx.textAlign = 'center';
                 aiCtx.fillText('👆 Click anywhere here to spawn debris', w / 2, h / 2);
                 aiCtx.textAlign = 'left';
@@ -519,14 +519,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const size = target.r * 2.2;
                 // CV bounding box
                 aiCtx.strokeStyle = '#06b6d4';
-                aiCtx.lineWidth   = 1;
+                aiCtx.lineWidth = 1;
                 aiCtx.strokeRect(target.x - size, target.y - size, size * 2, size * 2);
                 // Debris dot
                 aiCtx.fillStyle = '#f43f5e';
                 aiCtx.beginPath(); aiCtx.arc(target.x, target.y, target.r, 0, Math.PI * 2); aiCtx.fill();
                 // Label
                 aiCtx.fillStyle = '#06b6d4';
-                aiCtx.font      = '9px JetBrains Mono, monospace';
+                aiCtx.font = '9px JetBrains Mono, monospace';
                 aiCtx.fillText(`${target.type} [${target.confidence}%]`, target.x - size, target.y - size - 4);
             });
 
@@ -551,61 +551,64 @@ document.addEventListener('DOMContentLoaded', () => {
         function aiSimLoop() { updateAiSim(); drawAiSim(); requestAnimationFrame(aiSimLoop); }
         aiSimLoop();
     }
-
     // ==========================================
-    // FIX 4: Contact Form → Email via EmailJS
+    // Contact Form Submit Logic
     // ==========================================
-    const contactForm    = document.getElementById('contact-form');
-    const formFeedback   = document.getElementById('form-feedback');
-    const submitBtn      = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
+    const form = document.getElementById('contact-form');
+    if (form) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const formFeedback = document.getElementById('form-feedback');
 
-    if (contactForm && formFeedback) {
-        contactForm.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const name    = document.getElementById('contact-name').value.trim();
-            const email   = document.getElementById('contact-email').value.trim();
-            const subject = document.getElementById('contact-subject').value;
-            const message = document.getElementById('contact-message').value.trim();
-
-            // Show sending state
-            formFeedback.style.display  = 'block';
-            formFeedback.style.color    = 'var(--accent-cyan)';
-            formFeedback.textContent    = '⏳ Sending your message...';
-            if (submitBtn) submitBtn.disabled = true;
-
-            if (formReady) {
-                // ✅ Send via Web3Forms → delivers to gunarajeswari2411@gmail.com
-                try {
-                    const result = await sendViaWeb3Forms({
-                        subject: `📩 Portfolio Inquiry: ${subject} — from ${name}`,
-                        message: `From: ${name}\nEmail: ${email}\nInquiry Type: ${subject}\n\nMessage:\n${message}`,
-                        from_name:  name,
-                        from_email: email,
-                        replyto:    email
-                    });
-                    if (result.success) {
-                        contactForm.reset();
-                        formFeedback.style.color = 'var(--accent-emerald)';
-                        formFeedback.textContent = '✅ Message sent! Guna Rajeswari will reply shortly.';
-                    } else {
-                        throw new Error(result.message);
-                    }
-                } catch (err) {
-                    formFeedback.style.color = '#f43f5e';
-                    formFeedback.textContent = '❌ Send failed. Email directly: gunarajeswari2411@gmail.com';
-                }
-            } else {
-                // Fallback: open mailto with all details pre-filled
-                const mailBody = `Name: ${name}\nEmail: ${email}\nInquiry: ${subject}\n\nMessage:\n${message}`;
-                window.open(`mailto:gunarajeswari2411@gmail.com?subject=${encodeURIComponent(subject + ' — from ' + name)}&body=${encodeURIComponent(mailBody)}`);
-                contactForm.reset();
-                formFeedback.style.color = 'var(--accent-emerald)';
-                formFeedback.textContent = '✅ Your email client is opening with all details filled in!';
+            const formData = new FormData(form);
+            // Fallback just in case the hidden input is missing
+            if (!formData.has("access_key")) {
+                formData.append("access_key", "43eab6cc-daee-4179-beeb-dce147fa5d45");
             }
 
-            if (submitBtn) submitBtn.disabled = false;
-            setTimeout(() => { formFeedback.style.display = 'none'; }, 5000);
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.textContent = "Sending...";
+            submitBtn.disabled = true;
+            if (formFeedback) {
+                formFeedback.style.display = 'block';
+                formFeedback.style.color = 'var(--accent-cyan)';
+                formFeedback.textContent = '⏳ Sending your message...';
+            }
+
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    if (formFeedback) {
+                        formFeedback.style.color = 'var(--accent-emerald)';
+                        formFeedback.textContent = "✅ Success! Your message has been sent.";
+                    }
+                    form.reset();
+                } else {
+                    if (formFeedback) {
+                        formFeedback.style.color = '#f43f5e';
+                        formFeedback.textContent = "❌ Error: " + data.message;
+                    }
+                }
+
+            } catch (error) {
+                if (formFeedback) {
+                    formFeedback.style.color = '#f43f5e';
+                    formFeedback.textContent = "❌ Something went wrong. Please try again.";
+                }
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                setTimeout(() => { if (formFeedback) formFeedback.style.display = 'none'; }, 6000);
+            }
         });
     }
 
