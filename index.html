@@ -1743,6 +1743,199 @@
                 font-size: 2rem;
             }
         }
+        /* ==========================================
+           Advanced CSS Features (Creative Enhancements)
+           ========================================== */
+           
+        /* 1. Pure CSS Scroll Progress Bar */
+        html {
+            scroll-timeline: --page-scroll block;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform-origin: 0% 50%;
+            animation: scroll-progress auto linear;
+            animation-timeline: --page-scroll;
+            z-index: 9999;
+        }
+        @keyframes scroll-progress {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+
+        /* 2. Interactive Focus Spotlight (:has selector) */
+        .projects-grid:has(.project-card:hover) .project-card:not(:hover),
+        .about-grid:has(.glass-card:hover) .glass-card:not(:hover),
+        .hero-highlights-grid:has(.stat-card:hover) .stat-card:not(:hover) {
+            opacity: 0.4;
+            transform: scale(0.96);
+            filter: grayscale(60%) blur(2px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card, .glass-card, .stat-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover, .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            z-index: 10;
+        }
+
+        /* 3. Animated Gradient Border Glow (@property magic) */
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        .project-card {
+            position: relative;
+        }
+        .project-card::before, .project-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            background: conic-gradient(from var(--angle), transparent 70%, var(--accent-indigo), var(--accent-cyan));
+            border-radius: inherit;
+            animation: rotate-gradient 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .project-card::after {
+            filter: blur(15px);
+        }
+        .project-card:hover::before, .project-card:hover::after {
+            opacity: 1;
+        }
+        @keyframes rotate-gradient {
+            0% { --angle: 0deg; }
+            100% { --angle: 360deg; }
+        }
+
+        /* 4. Text Balancing for perfect typography */
+        h1, h2, h3, .hero-headline {
+            text-wrap: balance;
+        }
+        p, .project-summary {
+            text-wrap: pretty;
+        }
+        /* ==========================================
+           Contact Section Wow Effects
+           ========================================== */
+           
+        /* 1. Contact Card Hover & Dimming */
+        .contact-cards-col:has(.contact-item-card:hover) .contact-item-card:not(:hover) {
+            opacity: 0.5;
+            transform: scale(0.95) translateX(-10px);
+            filter: grayscale(80%);
+        }
+        .contact-item-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-item-card:hover {
+            transform: scale(1.05) translateX(10px);
+            box-shadow: -10px 10px 30px rgba(99, 102, 241, 0.3);
+            border-color: var(--accent-cyan);
+            background: rgba(15, 23, 42, 0.9);
+            z-index: 10;
+        }
+
+        /* 2. Floating Icons & Pulse */
+        .contact-item-card .c-icon i {
+            transition: all 0.5s ease;
+            animation: float-icon 3s ease-in-out infinite;
+        }
+        .contact-item-card:hover .c-icon i {
+            transform: scale(1.3) rotate(15deg);
+            color: var(--accent-cyan);
+            animation: none;
+            text-shadow: 0 0 15px var(--accent-cyan);
+        }
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 3. Form Input Neon Glow */
+        .form-group input, .form-group select, .form-group textarea {
+            transition: all 0.3s ease, border-image 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            background: rgba(15, 23, 42, 0.9) !important;
+            border-color: transparent !important;
+            box-shadow: 0 0 0 2px var(--accent-indigo), 0 0 20px rgba(99, 102, 241, 0.4) !important;
+            transform: translateY(-2px);
+        }
+
+        /* 4. Form Card Inner Glow */
+        .contact-form-card {
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .contact-form-card:hover {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.15), inset 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        /* 5. Animated Shimmer Button */
+        .contact-form .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background-size: 200% auto;
+            background-image: linear-gradient(to right, var(--accent-indigo) 0%, var(--accent-cyan) 50%, var(--accent-indigo) 100%);
+            transition: all 0.5s;
+            border: none;
+        }
+        .contact-form .btn-primary:hover {
+            background-position: right center;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.4);
+        }
+        .contact-form .btn-primary i {
+            transition: transform 0.3s ease;
+        }
+        .contact-form .btn-primary:hover i {
+            transform: translateX(5px) translateY(-5px);
+        }
+        /* ==========================================
+           More WOW Effects (Glass, Text & Bars)
+           ========================================== */
+
+        /* 1. Breathing Gradient Text */
+        .gradient-text {
+            background-size: 200% 200%;
+            animation: gradient-breathe 4s ease infinite;
+        }
+        @keyframes gradient-breathe {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+
+        /* 3. Animated Barber-Pole Skill Bars */
+        .meter-fill {
+            position: relative;
+            overflow: hidden;
+        }
+        .meter-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+            animation: move-stripes 1s linear infinite;
+        }
+        @keyframes move-stripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 1rem 0; }
+        }
     </style>
 </head>
 
@@ -1789,12 +1982,18 @@
                         <span>Open to Full-Time Engineering Roles</span>
                     </div>
                     <h1 class="hero-headline">
-                        Crafting Secure Systems &amp; <span class="gradient-text">High-Impact Software</span>
+                        Aspiring to Craft Secure Systems &amp; <span class="gradient-text">High-Impact Software</span>
                     </h1>
-                    <p class="hero-bio">
-                        Cybersecurity Engineer &amp; Java Full-Stack Developer specializing in <strong>IoT
-                            networks</strong>, <strong>secure application lifecycles</strong>, and <strong>modern web
-                            architectures</strong>.
+                    <style>
+                        @keyframes blink-cursor { 50% { border-color: transparent; } }
+                        .dynamic-typewriter { border-right: 2px solid var(--accent-cyan); padding-right: 4px; animation: blink-cursor 0.8s step-end infinite; }
+                        .hero-subtitle { font-size: 1.35rem; color: #f8fafc; margin-bottom: 0.8rem; font-weight: 500; }
+                    </style>
+                    <h2 class="hero-subtitle">
+                        <span class="dynamic-typewriter text-cyan" style="font-weight: 700;">Java Full-Stack Developer</span>
+                    </h2>
+                    <p class="hero-bio" style="margin-top: 0;">
+                        Driven by a passion for continuous learning and building robust systems, with a strong focus on <strong>IoT networks</strong>, <strong>secure application lifecycles</strong>, and <strong>modern web architectures</strong>.
                     </p>
                     <div class="hero-highlights-grid">
                         <div class="stat-card animate-on-scroll scale-up delay-1">
@@ -2741,7 +2940,7 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 
 </html>

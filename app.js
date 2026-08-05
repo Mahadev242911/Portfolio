@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "📊 Live robot status and debris collection statistics"
             ],
             tech: ["YOLO", "Python", "OpenCV", "Raspberry Pi", "IoT Sensors", "Embedded Systems", "Computer Vision"],
-            impact: ""
+            impact: "Achieved high-precision real-time debris detection, successfully automating water surface cleaning while monitoring critical water quality metrics, earning the Best Project Award."
         },
         {
             title: "NEXI5 Enterprise Java Full-Stack Suite",
@@ -514,6 +514,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => { if (formFeedback) formFeedback.style.display = 'none'; }, 6000);
             }
         });
+    }
+    // ==========================================
+    // Dynamic Role Typing Effect
+    // ==========================================
+    const dynamicText = document.querySelector('.dynamic-typewriter');
+    const roles = ["Java Full-Stack Developer", "Software Development Engineer", "Cybersecurity Engineer"];
+    let roleIndex = 0;
+    let charIndex = roles[0].length; // start with the first word fully typed out from HTML
+    let isDeleting = true; // Wait for a bit, then start deleting
+
+    function typeRole() {
+        if (!dynamicText) return;
+
+        const currentRole = roles[roleIndex];
+        
+        if (isDeleting) {
+            dynamicText.textContent = currentRole.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            dynamicText.textContent = currentRole.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        let typingSpeed = isDeleting ? 30 : 60 + Math.random() * 40;
+
+        if (!isDeleting && charIndex === currentRole.length) {
+            // Pause at the end of the word
+            typingSpeed = 2500;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            typingSpeed = 400; // Pause before typing next word
+        }
+
+        setTimeout(typeRole, typingSpeed);
+    }
+
+    // Start the effect after a pause (since first word is hardcoded in HTML)
+    if (dynamicText) {
+        setTimeout(typeRole, 2500);
     }
 
 });
